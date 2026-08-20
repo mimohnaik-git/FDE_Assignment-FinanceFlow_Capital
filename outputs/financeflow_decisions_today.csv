@@ -1,0 +1,431 @@
+loan_id,sector,loan_amount_usd,credit_score,debt_to_income_ratio,default_probability,decision,underwriter_brief
+L00006,Hospitality,410197.01,580,0.527,0.715,Decline,"Risk Summary: This application was marked Decline mainly because of a credit score of 580, below what we typically approve.
+Key Signals:
+- A credit score of 580, below what we typically approve
+- a debt load that is already 53% of monthly income
+Analyst Action: Request the last 3 months of bank statements and a signed accountant letter confirming current revenue before making a final call."
+L00007,Healthcare,358269.44,591,0.532,0.8,Decline,"Risk Summary: This application was marked Decline mainly because of a credit score of 591, below what we typically approve.
+Key Signals:
+- A credit score of 591, below what we typically approve
+- a debt load that is already 53% of monthly income
+Analyst Action: Request the last 3 months of bank statements and a signed accountant letter confirming current revenue before making a final call."
+L00040,Technology,231439.37,581,0.15,0.72,Decline,"Risk Summary: This application was marked Decline mainly because of a credit score of 581, below what we typically approve.
+Key Signals:
+- A credit score of 581, below what we typically approve
+- The overall mix of loan size versus reported revenue
+Analyst Action: Request the last 3 months of bank statements and a signed accountant letter confirming current revenue before making a final call."
+L00045,Hospitality,219065.37,615,0.251,0.735,Decline,"Risk Summary: This application was marked Decline mainly because of a credit score of 615, below what we typically approve.
+Key Signals:
+- A credit score of 615, below what we typically approve
+- The overall mix of loan size versus reported revenue
+Analyst Action: Request the last 3 months of bank statements and a signed accountant letter confirming current revenue before making a final call."
+L00049,Manufacturing,131449.96,548,0.52,0.855,Decline,"Risk Summary: This application was marked Decline mainly because of a credit score of 548, below what we typically approve.
+Key Signals:
+- A credit score of 548, below what we typically approve
+- a debt load that is already 52% of monthly income
+Analyst Action: Request the last 3 months of bank statements and a signed accountant letter confirming current revenue before making a final call."
+L00050,Technology,424158.24,682,0.543,0.775,Decline,"Risk Summary: This application was marked Decline mainly because of a debt load that is already 54% of monthly income.
+Key Signals:
+- A debt load that is already 54% of monthly income
+- The overall mix of loan size versus reported revenue
+Analyst Action: Request the last 3 months of bank statements and a signed accountant letter confirming current revenue before making a final call."
+L00052,Manufacturing,267959.77,623,0.544,0.85,Decline,"Risk Summary: This application was marked Decline mainly because of a credit score of 623, below what we typically approve.
+Key Signals:
+- A credit score of 623, below what we typically approve
+- a debt load that is already 54% of monthly income
+Analyst Action: Request the last 3 months of bank statements and a signed accountant letter confirming current revenue before making a final call."
+L00080,Manufacturing,472072.43,712,0.568,0.825,Decline,"Risk Summary: This application was marked Decline mainly because of a debt load that is already 57% of monthly income.
+Key Signals:
+- A debt load that is already 57% of monthly income
+- The overall mix of loan size versus reported revenue
+Analyst Action: Request the last 3 months of bank statements and a signed accountant letter confirming current revenue before making a final call."
+L00087,Hospitality,36301.71,556,0.36,0.675,Decline,"Risk Summary: This application was marked Decline mainly because of a credit score of 556, below what we typically approve.
+Key Signals:
+- A credit score of 556, below what we typically approve
+- The overall mix of loan size versus reported revenue
+Analyst Action: Request the last 3 months of bank statements and a signed accountant letter confirming current revenue before making a final call."
+L00107,Manufacturing,427416.86,771,0.276,0.695,Decline,"Risk Summary: This application was marked Decline mainly because of the combination of loan size relative to business age.
+Key Signals:
+- The combination of loan size relative to business age
+- the overall risk score from the review model
+Analyst Action: Request the last 3 months of bank statements and a signed accountant letter confirming current revenue before making a final call."
+L00109,Construction,207685.43,520,0.554,0.82,Decline,"Risk Summary: This application was marked Decline mainly because of a credit score of 520, below what we typically approve.
+Key Signals:
+- A credit score of 520, below what we typically approve
+- a debt load that is already 55% of monthly income
+Analyst Action: Request the last 3 months of bank statements and a signed accountant letter confirming current revenue before making a final call."
+L00119,Construction,376455.67,736,0.545,0.645,Review,"Risk Summary: This application was marked Review mainly because of a debt load that is already 55% of monthly income.
+Key Signals:
+- A debt load that is already 55% of monthly income
+- The overall mix of loan size versus reported revenue
+Analyst Action: Request the last 3 months of bank statements and a signed accountant letter confirming current revenue before making a final call."
+L00126,Technology,100095.86,601,0.329,0.63,Review,"Risk Summary: This application was marked Review mainly because of a credit score of 601, below what we typically approve.
+Key Signals:
+- A credit score of 601, below what we typically approve
+- The overall mix of loan size versus reported revenue
+Analyst Action: Request the last 3 months of bank statements and a signed accountant letter confirming current revenue before making a final call."
+L00128,Hospitality,310713.54,540,0.475,0.815,Decline,"Risk Summary: This application was marked Decline mainly because of a credit score of 540, below what we typically approve.
+Key Signals:
+- A credit score of 540, below what we typically approve
+- a debt load that is already 48% of monthly income
+Analyst Action: Request the last 3 months of bank statements and a signed accountant letter confirming current revenue before making a final call."
+L00131,Manufacturing,419475.89,742,0.456,0.68,Decline,"Risk Summary: This application was marked Decline mainly because of a debt load that is already 46% of monthly income.
+Key Signals:
+- A debt load that is already 46% of monthly income
+- The overall mix of loan size versus reported revenue
+Analyst Action: Request the last 3 months of bank statements and a signed accountant letter confirming current revenue before making a final call."
+L00133,Hospitality,339916.38,552,0.516,0.575,Review,"Risk Summary: This application was marked Review mainly because of a credit score of 552, below what we typically approve.
+Key Signals:
+- A credit score of 552, below what we typically approve
+- a debt load that is already 52% of monthly income
+Analyst Action: Request the last 3 months of bank statements and a signed accountant letter confirming current revenue before making a final call."
+L00141,Agriculture,324010.89,588,0.474,0.785,Decline,"Risk Summary: This application was marked Decline mainly because of a credit score of 588, below what we typically approve.
+Key Signals:
+- A credit score of 588, below what we typically approve
+- a debt load that is already 47% of monthly income
+Analyst Action: Request the last 3 months of bank statements and a signed accountant letter confirming current revenue before making a final call."
+L00142,Hospitality,248615.98,561,0.563,0.88,Decline,"Risk Summary: This application was marked Decline mainly because of a credit score of 561, below what we typically approve.
+Key Signals:
+- A credit score of 561, below what we typically approve
+- a debt load that is already 56% of monthly income
+Analyst Action: Request the last 3 months of bank statements and a signed accountant letter confirming current revenue before making a final call."
+L00153,Retail,98218.39,529,0.583,0.905,Decline,"Risk Summary: This application was marked Decline mainly because of a credit score of 529, below what we typically approve.
+Key Signals:
+- A credit score of 529, below what we typically approve
+- a debt load that is already 58% of monthly income
+Analyst Action: Request the last 3 months of bank statements and a signed accountant letter confirming current revenue before making a final call."
+L00155,Technology,177908.92,555,0.226,0.715,Decline,"Risk Summary: This application was marked Decline mainly because of a credit score of 555, below what we typically approve.
+Key Signals:
+- A credit score of 555, below what we typically approve
+- The overall mix of loan size versus reported revenue
+Analyst Action: Request the last 3 months of bank statements and a signed accountant letter confirming current revenue before making a final call."
+L00156,Healthcare,345340.24,610,0.362,0.75,Decline,"Risk Summary: This application was marked Decline mainly because of a credit score of 610, below what we typically approve.
+Key Signals:
+- A credit score of 610, below what we typically approve
+- The overall mix of loan size versus reported revenue
+Analyst Action: Request the last 3 months of bank statements and a signed accountant letter confirming current revenue before making a final call."
+L00158,Construction,469826.6,715,0.293,0.8,Decline,"Risk Summary: This application was marked Decline mainly because of the combination of loan size relative to business age.
+Key Signals:
+- The combination of loan size relative to business age
+- the overall risk score from the review model
+Analyst Action: Request the last 3 months of bank statements and a signed accountant letter confirming current revenue before making a final call."
+L00164,Healthcare,138915.08,539,0.498,0.84,Decline,"Risk Summary: This application was marked Decline mainly because of a credit score of 539, below what we typically approve.
+Key Signals:
+- A credit score of 539, below what we typically approve
+- a debt load that is already 50% of monthly income
+Analyst Action: Request the last 3 months of bank statements and a signed accountant letter confirming current revenue before making a final call."
+L00166,Healthcare,311443.09,520,0.637,0.87,Decline,"Risk Summary: This application was marked Decline mainly because of a credit score of 520, below what we typically approve.
+Key Signals:
+- A credit score of 520, below what we typically approve
+- a debt load that is already 64% of monthly income
+Analyst Action: Request the last 3 months of bank statements and a signed accountant letter confirming current revenue before making a final call."
+L00167,Hospitality,208670.97,555,0.606,0.845,Decline,"Risk Summary: This application was marked Decline mainly because of a credit score of 555, below what we typically approve.
+Key Signals:
+- A credit score of 555, below what we typically approve
+- a debt load that is already 61% of monthly income
+Analyst Action: Request the last 3 months of bank statements and a signed accountant letter confirming current revenue before making a final call."
+L00169,Hospitality,45469.13,579,0.542,0.85,Decline,"Risk Summary: This application was marked Decline mainly because of a credit score of 579, below what we typically approve.
+Key Signals:
+- A credit score of 579, below what we typically approve
+- a debt load that is already 54% of monthly income
+Analyst Action: Request the last 3 months of bank statements and a signed accountant letter confirming current revenue before making a final call."
+L00174,Agriculture,184453.41,560,0.472,0.67,Decline,"Risk Summary: This application was marked Decline mainly because of a credit score of 560, below what we typically approve.
+Key Signals:
+- A credit score of 560, below what we typically approve
+- a debt load that is already 47% of monthly income
+Analyst Action: Request the last 3 months of bank statements and a signed accountant letter confirming current revenue before making a final call."
+L00175,Agriculture,30708.93,681,0.371,0.445,Review,"Risk Summary: This application was marked Review mainly because of the combination of loan size relative to business age.
+Key Signals:
+- The combination of loan size relative to business age
+- the overall risk score from the review model
+Analyst Action: Request the last 3 months of bank statements and a signed accountant letter confirming current revenue before making a final call."
+L00187,Hospitality,21319.54,560,0.216,0.75,Decline,"Risk Summary: This application was marked Decline mainly because of a credit score of 560, below what we typically approve.
+Key Signals:
+- A credit score of 560, below what we typically approve
+- The overall mix of loan size versus reported revenue
+Analyst Action: Request the last 3 months of bank statements and a signed accountant letter confirming current revenue before making a final call."
+L00192,Retail,425493.78,793,0.105,0.8,Decline,"Risk Summary: This application was marked Decline mainly because of the combination of loan size relative to business age.
+Key Signals:
+- The combination of loan size relative to business age
+- the overall risk score from the review model
+Analyst Action: Request the last 3 months of bank statements and a signed accountant letter confirming current revenue before making a final call."
+L00196,Construction,143345.72,684,0.111,0.66,Decline,"Risk Summary: This application was marked Decline mainly because of the combination of loan size relative to business age.
+Key Signals:
+- The combination of loan size relative to business age
+- the overall risk score from the review model
+Analyst Action: Request the last 3 months of bank statements and a signed accountant letter confirming current revenue before making a final call."
+L00201,Healthcare,322874.81,546,0.575,0.915,Decline,"Risk Summary: This application was marked Decline mainly because of a credit score of 546, below what we typically approve.
+Key Signals:
+- A credit score of 546, below what we typically approve
+- a debt load that is already 57% of monthly income
+Analyst Action: Request the last 3 months of bank statements and a signed accountant letter confirming current revenue before making a final call."
+L00213,Agriculture,29920.04,559,0.62,0.84,Decline,"Risk Summary: This application was marked Decline mainly because of a credit score of 559, below what we typically approve.
+Key Signals:
+- A credit score of 559, below what we typically approve
+- a debt load that is already 62% of monthly income
+Analyst Action: Request the last 3 months of bank statements and a signed accountant letter confirming current revenue before making a final call."
+L00218,Construction,301923.79,674,0.104,0.52,Review,"Risk Summary: This application was marked Review mainly because of the combination of loan size relative to business age.
+Key Signals:
+- The combination of loan size relative to business age
+- the overall risk score from the review model
+Analyst Action: Request the last 3 months of bank statements and a signed accountant letter confirming current revenue before making a final call."
+L00232,Technology,312802.74,524,0.137,0.835,Decline,"Risk Summary: This application was marked Decline mainly because of a credit score of 524, below what we typically approve.
+Key Signals:
+- A credit score of 524, below what we typically approve
+- The overall mix of loan size versus reported revenue
+Analyst Action: Request the last 3 months of bank statements and a signed accountant letter confirming current revenue before making a final call."
+L00245,Construction,470178.18,788,0.453,0.635,Review,"Risk Summary: This application was marked Review mainly because of a debt load that is already 45% of monthly income.
+Key Signals:
+- A debt load that is already 45% of monthly income
+- The overall mix of loan size versus reported revenue
+Analyst Action: Request the last 3 months of bank statements and a signed accountant letter confirming current revenue before making a final call."
+L00249,Hospitality,448939.5,685,0.48,0.695,Decline,"Risk Summary: This application was marked Decline mainly because of a debt load that is already 48% of monthly income.
+Key Signals:
+- A debt load that is already 48% of monthly income
+- The overall mix of loan size versus reported revenue
+Analyst Action: Request the last 3 months of bank statements and a signed accountant letter confirming current revenue before making a final call."
+L00251,Agriculture,287090.87,594,0.198,0.84,Decline,"Risk Summary: This application was marked Decline mainly because of a credit score of 594, below what we typically approve.
+Key Signals:
+- A credit score of 594, below what we typically approve
+- The overall mix of loan size versus reported revenue
+Analyst Action: Request the last 3 months of bank statements and a signed accountant letter confirming current revenue before making a final call."
+L00252,Technology,228666.53,587,0.628,0.865,Decline,"Risk Summary: This application was marked Decline mainly because of a credit score of 587, below what we typically approve.
+Key Signals:
+- A credit score of 587, below what we typically approve
+- a debt load that is already 63% of monthly income
+Analyst Action: Request the last 3 months of bank statements and a signed accountant letter confirming current revenue before making a final call."
+L00255,Manufacturing,293265.43,564,0.127,0.875,Decline,"Risk Summary: This application was marked Decline mainly because of a credit score of 564, below what we typically approve.
+Key Signals:
+- A credit score of 564, below what we typically approve
+- The overall mix of loan size versus reported revenue
+Analyst Action: Request the last 3 months of bank statements and a signed accountant letter confirming current revenue before making a final call."
+L00261,Retail,400398.95,732,0.328,0.835,Decline,"Risk Summary: This application was marked Decline mainly because of the combination of loan size relative to business age.
+Key Signals:
+- The combination of loan size relative to business age
+- the overall risk score from the review model
+Analyst Action: Request the last 3 months of bank statements and a signed accountant letter confirming current revenue before making a final call."
+L00263,Retail,204064.17,534,0.558,0.885,Decline,"Risk Summary: This application was marked Decline mainly because of a credit score of 534, below what we typically approve.
+Key Signals:
+- A credit score of 534, below what we typically approve
+- a debt load that is already 56% of monthly income
+Analyst Action: Request the last 3 months of bank statements and a signed accountant letter confirming current revenue before making a final call."
+L00267,Construction,52530.91,674,0.219,0.705,Decline,"Risk Summary: This application was marked Decline mainly because of the combination of loan size relative to business age.
+Key Signals:
+- The combination of loan size relative to business age
+- the overall risk score from the review model
+Analyst Action: Request the last 3 months of bank statements and a signed accountant letter confirming current revenue before making a final call."
+L00268,Agriculture,227449.31,776,0.185,0.435,Review,"Risk Summary: This application was marked Review mainly because of the combination of loan size relative to business age.
+Key Signals:
+- The combination of loan size relative to business age
+- the overall risk score from the review model
+Analyst Action: Request the last 3 months of bank statements and a signed accountant letter confirming current revenue before making a final call."
+L00280,Healthcare,350125.25,559,0.507,0.815,Decline,"Risk Summary: This application was marked Decline mainly because of a credit score of 559, below what we typically approve.
+Key Signals:
+- A credit score of 559, below what we typically approve
+- a debt load that is already 51% of monthly income
+Analyst Action: Request the last 3 months of bank statements and a signed accountant letter confirming current revenue before making a final call."
+L00282,Technology,40126.29,520,0.516,0.78,Decline,"Risk Summary: This application was marked Decline mainly because of a credit score of 520, below what we typically approve.
+Key Signals:
+- A credit score of 520, below what we typically approve
+- a debt load that is already 52% of monthly income
+Analyst Action: Request the last 3 months of bank statements and a signed accountant letter confirming current revenue before making a final call."
+L00284,Retail,493346.61,670,0.134,0.67,Decline,"Risk Summary: This application was marked Decline mainly because of the combination of loan size relative to business age.
+Key Signals:
+- The combination of loan size relative to business age
+- the overall risk score from the review model
+Analyst Action: Request the last 3 months of bank statements and a signed accountant letter confirming current revenue before making a final call."
+L00291,Healthcare,130163.34,796,0.539,0.785,Decline,"Risk Summary: This application was marked Decline mainly because of a debt load that is already 54% of monthly income.
+Key Signals:
+- A debt load that is already 54% of monthly income
+- The overall mix of loan size versus reported revenue
+Analyst Action: Request the last 3 months of bank statements and a signed accountant letter confirming current revenue before making a final call."
+L00294,Agriculture,150539.67,559,0.568,0.69,Decline,"Risk Summary: This application was marked Decline mainly because of a credit score of 559, below what we typically approve.
+Key Signals:
+- A credit score of 559, below what we typically approve
+- a debt load that is already 57% of monthly income
+Analyst Action: Request the last 3 months of bank statements and a signed accountant letter confirming current revenue before making a final call."
+L00295,Healthcare,135908.3,597,0.463,0.845,Decline,"Risk Summary: This application was marked Decline mainly because of a credit score of 597, below what we typically approve.
+Key Signals:
+- A credit score of 597, below what we typically approve
+- a debt load that is already 46% of monthly income
+Analyst Action: Request the last 3 months of bank statements and a signed accountant letter confirming current revenue before making a final call."
+L00303,Healthcare,301127.91,582,0.489,0.86,Decline,"Risk Summary: This application was marked Decline mainly because of a credit score of 582, below what we typically approve.
+Key Signals:
+- A credit score of 582, below what we typically approve
+- a debt load that is already 49% of monthly income
+Analyst Action: Request the last 3 months of bank statements and a signed accountant letter confirming current revenue before making a final call."
+L00307,Hospitality,386666.59,574,0.602,0.6,Review,"Risk Summary: This application was marked Review mainly because of a credit score of 574, below what we typically approve.
+Key Signals:
+- A credit score of 574, below what we typically approve
+- a debt load that is already 60% of monthly income
+Analyst Action: Request the last 3 months of bank statements and a signed accountant letter confirming current revenue before making a final call."
+L00310,Hospitality,392116.64,703,0.283,0.81,Decline,"Risk Summary: This application was marked Decline mainly because of the combination of loan size relative to business age.
+Key Signals:
+- The combination of loan size relative to business age
+- the overall risk score from the review model
+Analyst Action: Request the last 3 months of bank statements and a signed accountant letter confirming current revenue before making a final call."
+L00311,Construction,189024.13,755,0.518,0.445,Review,"Risk Summary: This application was marked Review mainly because of a debt load that is already 52% of monthly income.
+Key Signals:
+- A debt load that is already 52% of monthly income
+- The overall mix of loan size versus reported revenue
+Analyst Action: Request the last 3 months of bank statements and a signed accountant letter confirming current revenue before making a final call."
+L00312,Hospitality,350982.32,703,0.368,0.86,Decline,"Risk Summary: This application was marked Decline mainly because of the combination of loan size relative to business age.
+Key Signals:
+- The combination of loan size relative to business age
+- the overall risk score from the review model
+Analyst Action: Request the last 3 months of bank statements and a signed accountant letter confirming current revenue before making a final call."
+L00313,Retail,498227.94,552,0.536,0.9,Decline,"Risk Summary: This application was marked Decline mainly because of a credit score of 552, below what we typically approve.
+Key Signals:
+- A credit score of 552, below what we typically approve
+- a debt load that is already 54% of monthly income
+Analyst Action: Request the last 3 months of bank statements and a signed accountant letter confirming current revenue before making a final call."
+L00314,Agriculture,497958.48,692,0.533,0.705,Decline,"Risk Summary: This application was marked Decline mainly because of a debt load that is already 53% of monthly income.
+Key Signals:
+- A debt load that is already 53% of monthly income
+- The overall mix of loan size versus reported revenue
+Analyst Action: Request the last 3 months of bank statements and a signed accountant letter confirming current revenue before making a final call."
+L00316,Hospitality,32442.83,545,0.598,0.87,Decline,"Risk Summary: This application was marked Decline mainly because of a credit score of 545, below what we typically approve.
+Key Signals:
+- A credit score of 545, below what we typically approve
+- a debt load that is already 60% of monthly income
+Analyst Action: Request the last 3 months of bank statements and a signed accountant letter confirming current revenue before making a final call."
+L00323,Healthcare,432738.22,757,0.524,0.785,Decline,"Risk Summary: This application was marked Decline mainly because of a debt load that is already 52% of monthly income.
+Key Signals:
+- A debt load that is already 52% of monthly income
+- The overall mix of loan size versus reported revenue
+Analyst Action: Request the last 3 months of bank statements and a signed accountant letter confirming current revenue before making a final call."
+L00324,Agriculture,484601.18,601,0.469,0.415,Review,"Risk Summary: This application was marked Review mainly because of a credit score of 601, below what we typically approve.
+Key Signals:
+- A credit score of 601, below what we typically approve
+- a debt load that is already 47% of monthly income
+Analyst Action: Request the last 3 months of bank statements and a signed accountant letter confirming current revenue before making a final call."
+L00325,Manufacturing,312241.48,546,0.609,0.835,Decline,"Risk Summary: This application was marked Decline mainly because of a credit score of 546, below what we typically approve.
+Key Signals:
+- A credit score of 546, below what we typically approve
+- a debt load that is already 61% of monthly income
+Analyst Action: Request the last 3 months of bank statements and a signed accountant letter confirming current revenue before making a final call."
+L00326,Hospitality,448588.8,686,0.33,0.83,Decline,"Risk Summary: This application was marked Decline mainly because of the combination of loan size relative to business age.
+Key Signals:
+- The combination of loan size relative to business age
+- the overall risk score from the review model
+Analyst Action: Request the last 3 months of bank statements and a signed accountant letter confirming current revenue before making a final call."
+L00328,Hospitality,308622.44,589,0.352,0.86,Decline,"Risk Summary: This application was marked Decline mainly because of a credit score of 589, below what we typically approve.
+Key Signals:
+- A credit score of 589, below what we typically approve
+- The overall mix of loan size versus reported revenue
+Analyst Action: Request the last 3 months of bank statements and a signed accountant letter confirming current revenue before making a final call."
+L00329,Manufacturing,349183.16,576,0.568,0.85,Decline,"Risk Summary: This application was marked Decline mainly because of a credit score of 576, below what we typically approve.
+Key Signals:
+- A credit score of 576, below what we typically approve
+- a debt load that is already 57% of monthly income
+Analyst Action: Request the last 3 months of bank statements and a signed accountant letter confirming current revenue before making a final call."
+L00335,Hospitality,438357.53,709,0.445,0.84,Decline,"Risk Summary: This application was marked Decline mainly because of the combination of loan size relative to business age.
+Key Signals:
+- The combination of loan size relative to business age
+- the overall risk score from the review model
+Analyst Action: Request the last 3 months of bank statements and a signed accountant letter confirming current revenue before making a final call."
+L00337,Construction,473207.89,576,0.311,0.71,Decline,"Risk Summary: This application was marked Decline mainly because of a credit score of 576, below what we typically approve.
+Key Signals:
+- A credit score of 576, below what we typically approve
+- The overall mix of loan size versus reported revenue
+Analyst Action: Request the last 3 months of bank statements and a signed accountant letter confirming current revenue before making a final call."
+L00339,Healthcare,112799.05,656,0.377,0.645,Review,"Risk Summary: This application was marked Review mainly because of the combination of loan size relative to business age.
+Key Signals:
+- The combination of loan size relative to business age
+- the overall risk score from the review model
+Analyst Action: Request the last 3 months of bank statements and a signed accountant letter confirming current revenue before making a final call."
+L00347,Technology,137599.53,537,0.466,0.905,Decline,"Risk Summary: This application was marked Decline mainly because of a credit score of 537, below what we typically approve.
+Key Signals:
+- A credit score of 537, below what we typically approve
+- a debt load that is already 47% of monthly income
+Analyst Action: Request the last 3 months of bank statements and a signed accountant letter confirming current revenue before making a final call."
+L00349,Retail,488044.51,671,0.361,0.435,Review,"Risk Summary: This application was marked Review mainly because of the combination of loan size relative to business age.
+Key Signals:
+- The combination of loan size relative to business age
+- the overall risk score from the review model
+Analyst Action: Request the last 3 months of bank statements and a signed accountant letter confirming current revenue before making a final call."
+L00353,Construction,360822.25,710,0.107,0.855,Decline,"Risk Summary: This application was marked Decline mainly because of the combination of loan size relative to business age.
+Key Signals:
+- The combination of loan size relative to business age
+- the overall risk score from the review model
+Analyst Action: Request the last 3 months of bank statements and a signed accountant letter confirming current revenue before making a final call."
+L00355,Construction,419400.65,626,0.267,0.67,Decline,"Risk Summary: This application was marked Decline mainly because of a credit score of 626, below what we typically approve.
+Key Signals:
+- A credit score of 626, below what we typically approve
+- The overall mix of loan size versus reported revenue
+Analyst Action: Request the last 3 months of bank statements and a signed accountant letter confirming current revenue before making a final call."
+L00357,Technology,413171.62,675,0.372,0.61,Review,"Risk Summary: This application was marked Review mainly because of the combination of loan size relative to business age.
+Key Signals:
+- The combination of loan size relative to business age
+- the overall risk score from the review model
+Analyst Action: Request the last 3 months of bank statements and a signed accountant letter confirming current revenue before making a final call."
+L00358,Manufacturing,323872.05,667,0.329,0.825,Decline,"Risk Summary: This application was marked Decline mainly because of the combination of loan size relative to business age.
+Key Signals:
+- The combination of loan size relative to business age
+- the overall risk score from the review model
+Analyst Action: Request the last 3 months of bank statements and a signed accountant letter confirming current revenue before making a final call."
+L00359,Retail,497223.15,705,0.42,0.84,Decline,"Risk Summary: This application was marked Decline mainly because of the combination of loan size relative to business age.
+Key Signals:
+- The combination of loan size relative to business age
+- the overall risk score from the review model
+Analyst Action: Request the last 3 months of bank statements and a signed accountant letter confirming current revenue before making a final call."
+L00360,Construction,350180.1,528,0.565,0.855,Decline,"Risk Summary: This application was marked Decline mainly because of a credit score of 528, below what we typically approve.
+Key Signals:
+- A credit score of 528, below what we typically approve
+- a debt load that is already 56% of monthly income
+Analyst Action: Request the last 3 months of bank statements and a signed accountant letter confirming current revenue before making a final call."
+L00361,Manufacturing,349708.69,659,0.299,0.51,Review,"Risk Summary: This application was marked Review mainly because of the combination of loan size relative to business age.
+Key Signals:
+- The combination of loan size relative to business age
+- the overall risk score from the review model
+Analyst Action: Request the last 3 months of bank statements and a signed accountant letter confirming current revenue before making a final call."
+L00368,Retail,381093.68,536,0.536,0.88,Decline,"Risk Summary: This application was marked Decline mainly because of a credit score of 536, below what we typically approve.
+Key Signals:
+- A credit score of 536, below what we typically approve
+- a debt load that is already 54% of monthly income
+Analyst Action: Request the last 3 months of bank statements and a signed accountant letter confirming current revenue before making a final call."
+L00369,Hospitality,31207.93,569,0.53,0.82,Decline,"Risk Summary: This application was marked Decline mainly because of a credit score of 569, below what we typically approve.
+Key Signals:
+- A credit score of 569, below what we typically approve
+- a debt load that is already 53% of monthly income
+Analyst Action: Request the last 3 months of bank statements and a signed accountant letter confirming current revenue before making a final call."
+L00379,Technology,62937.97,638,0.446,0.715,Decline,"Risk Summary: This application was marked Decline mainly because of a credit score of 638, below what we typically approve.
+Key Signals:
+- A credit score of 638, below what we typically approve
+- The overall mix of loan size versus reported revenue
+Analyst Action: Request the last 3 months of bank statements and a signed accountant letter confirming current revenue before making a final call."
+L00380,Agriculture,23106.96,687,0.184,0.795,Decline,"Risk Summary: This application was marked Decline mainly because of the combination of loan size relative to business age.
+Key Signals:
+- The combination of loan size relative to business age
+- the overall risk score from the review model
+Analyst Action: Request the last 3 months of bank statements and a signed accountant letter confirming current revenue before making a final call."
+L00383,Retail,431576.74,604,0.37,0.795,Decline,"Risk Summary: This application was marked Decline mainly because of a credit score of 604, below what we typically approve.
+Key Signals:
+- A credit score of 604, below what we typically approve
+- The overall mix of loan size versus reported revenue
+Analyst Action: Request the last 3 months of bank statements and a signed accountant letter confirming current revenue before making a final call."
+L00385,Retail,299612.11,700,0.522,0.73,Decline,"Risk Summary: This application was marked Decline mainly because of a debt load that is already 52% of monthly income.
+Key Signals:
+- A debt load that is already 52% of monthly income
+- The overall mix of loan size versus reported revenue
+Analyst Action: Request the last 3 months of bank statements and a signed accountant letter confirming current revenue before making a final call."
+L00387,Technology,131330.83,553,0.578,0.825,Decline,"Risk Summary: This application was marked Decline mainly because of a credit score of 553, below what we typically approve.
+Key Signals:
+- A credit score of 553, below what we typically approve
+- a debt load that is already 58% of monthly income
+Analyst Action: Request the last 3 months of bank statements and a signed accountant letter confirming current revenue before making a final call."
+L00388,Retail,235845.6,735,0.247,0.665,Decline,"Risk Summary: This application was marked Decline mainly because of the combination of loan size relative to business age.
+Key Signals:
+- The combination of loan size relative to business age
+- the overall risk score from the review model
+Analyst Action: Request the last 3 months of bank statements and a signed accountant letter confirming current revenue before making a final call."
+L00398,Retail,146108.28,541,0.63,0.805,Decline,"Risk Summary: This application was marked Decline mainly because of a credit score of 541, below what we typically approve.
+Key Signals:
+- A credit score of 541, below what we typically approve
+- a debt load that is already 63% of monthly income
+Analyst Action: Request the last 3 months of bank statements and a signed accountant letter confirming current revenue before making a final call."
+L00399,Agriculture,304783.87,728,0.593,0.77,Decline,"Risk Summary: This application was marked Decline mainly because of a debt load that is already 59% of monthly income.
+Key Signals:
+- A debt load that is already 59% of monthly income
+- The overall mix of loan size versus reported revenue
+Analyst Action: Request the last 3 months of bank statements and a signed accountant letter confirming current revenue before making a final call."

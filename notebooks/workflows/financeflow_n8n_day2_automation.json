@@ -1,0 +1,319 @@
+{
+  "name": "FinanceFlow \u2014 Day 2: Automation",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "30 8 * * *"
+            }
+          ]
+        }
+      },
+      "id": "e6edaa46-4bbb-483e-bea9-3fe1a3a48ae0",
+      "name": "08:30 Daily Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -880,
+        0
+      ],
+      "notes": "Runs 30 minutes after Day 1's data-quality check, giving the scoring job time to write today's decisions."
+    },
+    {
+      "parameters": {
+        "operation": "read",
+        "documentId": {
+          "__rl": true,
+          "value": "financeflow-decisions-sheet-id",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Decisions",
+          "mode": "name"
+        },
+        "options": {}
+      },
+      "id": "5e79ed0e-ed20-452d-a029-6788b3952f22",
+      "name": "Google Sheets: Read Decisions",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -640,
+        0
+      ],
+      "notes": "Reads loans already scored by the financeflow_model pipeline (Part C/D): decision, default_probability, and underwriter_brief are already populated."
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "7481fa04-b03c-4198-951c-bf4734d1d3fd",
+              "leftValue": "={{ $json.date }}",
+              "rightValue": "={{ $now.format('yyyy-MM-dd') }}",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "e1834e4d-36c7-4b1c-a486-347af57c8f65",
+      "name": "Filter: Today's Rows Only",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        -400,
+        0
+      ],
+      "notes": "Only act on today's scored batch -- prevents re-notifying on every prior day's rows each time this runs."
+    },
+    {
+      "parameters": {
+        "jsCode": "// Slack digest: counts by decision + total loan value at risk (Decline + Review).\nconst items = $input.all();\nconst counts = { Approve: 0, Review: 0, Decline: 0 };\nlet valueAtRisk = 0;\nfor (const item of items) {\n  const d = item.json;\n  if (counts[d.decision] !== undefined) counts[d.decision]++;\n  if (d.decision === 'Decline' || d.decision === 'Review') valueAtRisk += Number(d.loan_amount_usd) || 0;\n}\nreturn [{ json: { counts, valueAtRisk, totalLoans: items.length } }];"
+      },
+      "id": "c66aa23c-5a25-4142-aa03-e4a9548cdf17",
+      "name": "Summarize Decisions",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -160,
+        -140
+      ]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#credit-team",
+          "mode": "name"
+        },
+        "text": "=Daily loan decisioning digest\nApprove: {{ $json.counts.Approve }} | Review: {{ $json.counts.Review }} | Decline: {{ $json.counts.Decline }}\nTotal loan value at risk (Review + Decline): ${{ $json.valueAtRisk.toLocaleString() }}",
+        "otherOptions": {}
+      },
+      "id": "196ee850-d75a-4977-ad3a-d2caa5ebd104",
+      "name": "Slack: #credit-team Digest",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.5,
+      "position": [
+        80,
+        -140
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "aa350037-4a26-4e7a-bf51-dfda79a40020",
+              "leftValue": "={{ $json.decision }}",
+              "rightValue": "Approve",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "1b9a7adb-8929-43c7-bc1b-f3067dd23b7d",
+      "name": "Filter: Decline + Review",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        -160,
+        140
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "352dd51c-0fda-4ea9-9643-ae6117aed0f8",
+              "leftValue": "={{ $json.decision }}",
+              "rightValue": "Decline",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "9a5c8b43-62ca-463e-803a-b973d81b69b6",
+      "name": "Filter: Decline Only",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        80,
+        220
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "credit-analyst@financeflow.com",
+        "subject": "=Underwriter Brief -- Loan {{ $json.loan_id }} (Decline)",
+        "message": "={{ $json.underwriter_brief }}",
+        "options": {}
+      },
+      "id": "116a20b7-0e56-4d93-b580-cb4250b33bbf",
+      "name": "Gmail: Send Underwriter Brief",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        320,
+        220
+      ],
+      "notes": "Goes to the internal analyst, never the applicant -- every Decline still gets a human review before anyone outside FinanceFlow hears about it."
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "financeflow-decisions-sheet-id",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Decisions",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "matchingColumns": [
+            "loan_id"
+          ],
+          "value": {
+            "loan_id": "={{ $json.loan_id }}",
+            "actioned_at": "={{ $now.toISO() }}"
+          }
+        },
+        "options": {}
+      },
+      "id": "0ae3d6bf-efbc-4d7b-ae36-90c6425cc911",
+      "name": "Google Sheets: Mark Actioned",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        80,
+        380
+      ],
+      "notes": "Updates the existing row by loan_id instead of appending a new one, so re-running this workflow never duplicates a row in the sheet."
+    }
+  ],
+  "connections": {
+    "08:30 Daily Trigger": {
+      "main": [
+        [
+          {
+            "node": "Google Sheets: Read Decisions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Sheets: Read Decisions": {
+      "main": [
+        [
+          {
+            "node": "Filter: Today's Rows Only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter: Today's Rows Only": {
+      "main": [
+        [
+          {
+            "node": "Summarize Decisions",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Filter: Decline + Review",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Summarize Decisions": {
+      "main": [
+        [
+          {
+            "node": "Slack: #credit-team Digest",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter: Decline + Review": {
+      "main": [
+        [
+          {
+            "node": "Filter: Decline Only",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Google Sheets: Mark Actioned",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter: Decline Only": {
+      "main": [
+        [
+          {
+            "node": "Gmail: Send Underwriter Brief",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "8238f191-d8a9-4868-9594-c52a10f1ee48",
+  "meta": {
+    "description": "Runs every morning at 08:30, after Day 1 confirms the data is clean and the model has scored it. Reads today's rows from the 'Decisions' sheet, posts a decision digest to #credit-team, emails each Decline's underwriter brief to the internal analyst inbox, and marks each Decline/Review row as actioned via an update-by-loan_id -- never a blind append -- so re-running this workflow can't duplicate rows in the sheet."
+  }
+}

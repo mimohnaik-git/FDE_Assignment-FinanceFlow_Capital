@@ -1,0 +1,261 @@
+{
+  "name": "FinanceFlow \u2014 Day 1: Data Pipeline",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 8 * * *"
+            }
+          ]
+        }
+      },
+      "id": "27496552-3b78-4eec-a6d1-020a469624b2",
+      "name": "08:00 Daily Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -880,
+        0
+      ],
+      "notes": "Fires before the credit team's morning standup."
+    },
+    {
+      "parameters": {
+        "operation": "read",
+        "documentId": {
+          "__rl": true,
+          "value": "financeflow-loan-import-sheet-id",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Daily Import",
+          "mode": "name"
+        },
+        "options": {}
+      },
+      "id": "2553b15f-8c9e-43dc-a92e-a27a437d01f6",
+      "name": "Google Sheets: Read Daily Loan Import",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -640,
+        0
+      ],
+      "notes": "Reads only today's tab/filtered range of raw applications the credit team logged overnight -- not the full sheet history, to avoid ever re-checking rows already cleared on a prior day."
+    },
+    {
+      "parameters": {
+        "jsCode": "// Data contract gate -- mirrors the Great Expectations checks from Part B.\nconst items = $input.all();\nlet missingCreditScore = 0;\nlet missingDefaultFlag = 0;\nlet negativeRevenue = 0;\n\nfor (const item of items) {\n  const d = item.json;\n  if (d.credit_score === null || d.credit_score === undefined || d.credit_score === '') missingCreditScore++;\n  if (d.default_flag === null || d.default_flag === undefined || d.default_flag === '') missingDefaultFlag++;\n  if (typeof d.annual_revenue_usd === 'number' && d.annual_revenue_usd < 0) negativeRevenue++;\n}\n\nconst status = (missingCreditScore + missingDefaultFlag + negativeRevenue) === 0 ? 'OK' : 'BLOCKED';\nconst dataQuality = { status, missingCreditScore, missingDefaultFlag, negativeRevenue, totalRows: items.length };\n\n// One summary item -- Day 1's only job is to report on the batch, not process individual rows.\nreturn [{ json: dataQuality }];"
+      },
+      "id": "fb0ce152-f94d-4da7-ba59-47ad90d7d9a4",
+      "name": "Data Contract Gate",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -400,
+        0
+      ],
+      "notes": "Checks: null credit_score, null default_flag, negative annual_revenue_usd. Returns counts + OK/BLOCKED for the whole batch."
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "db8c8eb7-0ba8-45a7-8461-d8b6280f6568",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "OK",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "eea7af24-6c7b-44c7-a7a2-a6d8727fae25",
+      "name": "Data Quality OK?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -160,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#credit-ops",
+          "mode": "name"
+        },
+        "text": "=\u2705 RetailCo-style daily data check passed \u2014 8:00 AM\n{{ $json.totalRows }} loan applications are clean and ready to score. No missing scores, no missing outcomes, no impossible revenue values.",
+        "otherOptions": {}
+      },
+      "id": "f0c287c7-d98f-463b-bfd7-af6b76efbfac",
+      "name": "Slack: #credit-ops All Clear",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.5,
+      "position": [
+        80,
+        -120
+      ]
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "claude-sonnet-5",
+          "mode": "list",
+          "cachedResultName": "Claude Sonnet 5"
+        },
+        "options": {}
+      },
+      "id": "f57d668f-628e-40e6-a623-395bf984f48d",
+      "name": "Anthropic Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
+      "typeVersion": 1.3,
+      "position": [
+        80,
+        60
+      ],
+      "credentials": {
+        "anthropicApi": {
+          "id": "financeflow-anthropic-credential",
+          "name": "Anthropic account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Write a 2-sentence, plain-English alert for the #data-ops Slack channel. Today's loan file failed the underwriting data contract: {{ $json.missingCreditScore }} rows missing credit score, {{ $json.missingDefaultFlag }} rows missing default outcome, {{ $json.negativeRevenue }} rows with negative revenue. State what's wrong and what needs to happen next. No jargon.",
+        "options": {}
+      },
+      "id": "20a1fbc6-400f-490b-a170-6b9d2c06a713",
+      "name": "Draft Data Quality Alert",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.6,
+      "position": [
+        320,
+        60
+      ]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#data-ops",
+          "mode": "name"
+        },
+        "text": "={{ $json.text }}",
+        "otherOptions": {}
+      },
+      "id": "89b1f097-7a75-4f65-8984-edc5ec088537",
+      "name": "Slack: #data-ops Escalation",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.5,
+      "position": [
+        560,
+        60
+      ],
+      "notes": "Escalates bad data to the data-ops team before it ever reaches the model."
+    }
+  ],
+  "connections": {
+    "08:00 Daily Trigger": {
+      "main": [
+        [
+          {
+            "node": "Google Sheets: Read Daily Loan Import",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Sheets: Read Daily Loan Import": {
+      "main": [
+        [
+          {
+            "node": "Data Contract Gate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Data Contract Gate": {
+      "main": [
+        [
+          {
+            "node": "Data Quality OK?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Data Quality OK?": {
+      "main": [
+        [
+          {
+            "node": "Slack: #credit-ops All Clear",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Draft Data Quality Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Anthropic Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Draft Data Quality Alert",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Draft Data Quality Alert": {
+      "main": [
+        [
+          {
+            "node": "Slack: #data-ops Escalation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "747b40a3-9769-4792-adf1-f4b0016b808b",
+  "meta": {
+    "description": "Runs every morning at 08:00. Reads today's raw loan import from the 'Daily Import' Google Sheet, gates it on the Part B underwriting data contract, and posts an all-clear or a Claude-drafted plain-English alert to Slack. This workflow's only job is to answer 'is today's file clean enough to score' -- it does not score loans or route decisions (see Day 2)."
+  }
+}
